@@ -1,4 +1,4 @@
-from src.main import main
+from src.entrypoint import main
 
 
 if __name__ == "__main__":
