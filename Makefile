@@ -26,5 +26,6 @@ run:
 clean:
 	rm -rf .venv
 	rm -rf __pycache__
+	rm -rf */__pycache__
 	rm -rf .pytest_cache
 	rm -rf *.egg-info
