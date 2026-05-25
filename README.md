@@ -4,7 +4,13 @@
 
 ## Project Overview
 
-Repository template for my Python projects
+Repository template for my Python projects.
+
+Toolchain:
+- **[uv](https://docs.astral.sh/uv/)** — environment & dependency management
+- **[poetry-core](https://python-poetry.org/)** — PEP 517 build backend
+- **[ruff](https://docs.astral.sh/ruff/)** — linting & formatting
+- **pytest** — testing
 
 ## Dependencies
 
@@ -13,42 +19,36 @@ Repository template for my Python projects
 
 ## Installation
 
-1. Create a virtual environment:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then sync the environment:
+
 ```bash
-make venv
+make sync
 ```
 
-2. Install the package with build dependencies:
-```bash
-make build
-```
+This creates `.venv/` and installs the project plus the `dev` and `test` groups.
 
-3. Install test dependencies:
-```bash
-make build-test
-```
+## Common tasks
 
-4. Run tests:
 ```bash
-make test
-```
-
-5. Run linter:
-```bash
-make lint
+make lint          # ruff check
+make format        # ruff format (in place)
+make format-check  # ruff format --check
+make test          # pytest with coverage
+make run           # python main.py
+make clean         # remove .venv and caches
 ```
 
 ## Usage
 
-Create a .env file with the following variables:
+Create a `.env` file with the variables your app needs:
 
 ```bash
 KEY_NAME=key_value
 ```
 
+Then:
+
 ```bash
-make venv
-source .venv/bin/activate
-make build
+make sync
 make run
 ```

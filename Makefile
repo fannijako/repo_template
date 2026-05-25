@@ -1,31 +1,37 @@
-.PHONY = venv build build-test test clean run lint
-PYFILES = $(shell git ls-files '*.py')
+.PHONY = sync lock lint format format-check typecheck test pre-commit run clean
 
-venv:
-	python -m venv .venv
+sync:
+	uv sync --all-groups
 
-build:
-	pip install --upgrade pip
-	pip install -e .[build]
-
-build-test: build
-	pip install -e .[test]
+lock:
+	uv lock
 
 lint:
-	pylint $(PYFILES)
-	flake8 $(PYFILES) --count --exit-zero --select=E9,F63,F7,F82 --show-source --statistics --exclude=.venv
-	flake8 $(PYFILES) --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --exclude=.venv
+	uv run ruff check .
+
+format:
+	uv run ruff format .
+
+format-check:
+	uv run ruff format --check .
+
+typecheck:
+	uv run mypy
 
 test:
-	python -m pytest
-	python -m pytest --cov=src --cov-report=term-missing
+	uv run pytest
+
+pre-commit:
+	uv run pre-commit run --all-files
 
 run:
-	python main.py
+	uv run python main.py
 
 clean:
 	rm -rf .venv
 	rm -rf __pycache__
 	rm -rf */__pycache__
 	rm -rf .pytest_cache
+	rm -rf .ruff_cache
+	rm -rf .mypy_cache
 	rm -rf *.egg-info
