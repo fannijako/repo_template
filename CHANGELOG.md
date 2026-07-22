@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Claude Code support: root and `test/` `CLAUDE.md`, shared `.claude/settings.json` permission allowlist, and repo skills `adopt-template` and `release`.
+
 ### Changed
 
 ### Deprecated
@@ -16,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 ### Fixed
+
+- `make test` never ran pytest: `.PHONY` was assigned as a variable instead of declared as a target, so the `test/` directory shadowed the target.
+- CI dependency resolution: `build>=1.5.1` became unsatisfiable after 1.5.1 was yanked from PyPI; relaxed to `build>=1.2.0`.
 
 ### Security
 
