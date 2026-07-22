@@ -10,4 +10,3 @@
 - [ ] **CODEOWNERS template.**
 - [ ] **PR template + issue templates** under `.github/`.
 - [ ] **Release workflow** — tag-triggered build + publish to PyPI (optional but signals release discipline).
-- [ ] **README badges placeholder** — CI, coverage, license, version.

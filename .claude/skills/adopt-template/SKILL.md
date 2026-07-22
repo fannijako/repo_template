@@ -10,7 +10,7 @@ Turn a fresh copy of `fannijako/repo_template` into a real project. Work on a fe
 ## 1. Find the residue
 
 ```bash
-grep -rn --exclude-dir=.git --exclude-dir=.venv -i -e repo_template -e YYYY-MM-DD -e "python package" -e KEY_NAME .
+grep -rn --exclude-dir=.git --exclude-dir=.venv -i -e repo_template -e "python package" -e KEY_NAME .
 ```
 
 Every hit must be updated or consciously kept. Trust the grep over this table if they disagree:
@@ -24,13 +24,13 @@ Every hit must be updated or consciously kept. Trust the grep over this table if
 | `README.md` | coverage badge link URL | real repo URL |
 | `README.md` | Dependencies section ("python package 1/2") | real or planned deps, or drop the section |
 | `README.md` | `.env` example `KEY_NAME=key_value` | the project's real env vars |
-| `CHANGELOG.md` | `[0.1.0] - YYYY-MM-DD` | initial commit date: `git log --reverse --format=%ad --date=short \| head -1` |
+| `CHANGELOG.md` | the template's release history (`[0.1.0] - 2026-07-22` and its entries) | reset to the child's own `## [0.1.0] - <initial commit date>` with "Initial release (from `repo_template`)" |
 | `CHANGELOG.md` | compare/tag URLs → `repo_template` | real repo URL |
 | `CLAUDE.md` | template note under the title | delete the blockquote |
 | `CLAUDE.md` | `## Project specifics` section | real env vars, services, infra facts |
 | `MAINTENANCE.md` | whole file — the template repo's own backlog | `git rm`; record under CHANGELOG `Removed` |
 
-Leave alone (generic, no placeholders): `Makefile`, `.github/`, `.pre-commit-config.yaml`, `test/CLAUDE.md`, `.claude/settings.json`, the `release` skill, `src/entrypoint.py` stub, `test/test_fake.py` (keeps CI green until real tests land). Hits inside `.claude/skills/adopt-template/` are self-referential — they disappear in step 4.
+Leave alone (generic, no placeholders): `Makefile`, `.github/`, `.pre-commit-config.yaml`, `test/CLAUDE.md`, `.claude/settings.json`, the `release` skill, `LICENSE` (re-license consciously if the project needs it), `src/entrypoint.py` stub and `test/test_entrypoint.py` (replace both as real code lands). Hits inside `.claude/skills/adopt-template/` are self-referential — they disappear in step 4.
 
 ## 2. Project-specific defaults
 

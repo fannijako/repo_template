@@ -23,4 +23,4 @@
 
 ## Template residue
 
-- `test_fake.py` only keeps CI green while the project has no real code — delete it when the first real test lands.
+- `test_entrypoint.py` covers the template's stub entrypoint — replace it as real code lands.
