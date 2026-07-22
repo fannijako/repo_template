@@ -1,6 +1,8 @@
 # Python repository template
 
+[![CI](https://github.com/fannijako/repo_template/actions/workflows/ci.yaml/badge.svg)](https://github.com/fannijako/repo_template/actions/workflows/ci.yaml)
 [![Coverage Status](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/fannijako/repo_template)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ## Project Overview
 
@@ -33,7 +35,9 @@ This creates `.venv/` and installs the project plus the `dev` and `test` groups.
 make lint          # ruff check
 make format        # ruff format (in place)
 make format-check  # ruff format --check
+make typecheck     # mypy (strict)
 make test          # pytest with coverage
+make pre-commit    # all pre-commit hooks on all files
 make run           # python main.py
 make clean         # remove .venv and caches
 ```

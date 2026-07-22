@@ -1016,6 +1016,10 @@ test = [
 ]
 
 [package.dev-dependencies]
+build = [
+    { name = "build" },
+    { name = "twine" },
+]
 dev = [
     { name = "mypy" },
     { name = "pre-commit" },
@@ -1039,14 +1043,18 @@ requires-dist = [
 provides-extras = ["test", "dev", "build"]
 
 [package.metadata.requires-dev]
+build = [
+    { name = "build", specifier = ">=1.2.0" },
+    { name = "twine", specifier = ">=5.1.0" },
+]
 dev = [
-    { name = "mypy", specifier = ">=1.11.0" },
-    { name = "pre-commit", specifier = ">=3.7.0" },
-    { name = "ruff", specifier = ">=0.6.0" },
+    { name = "mypy", specifier = ">=2.1.0" },
+    { name = "pre-commit", specifier = ">=4.6.0" },
+    { name = "ruff", specifier = ">=0.15.14" },
 ]
 test = [
-    { name = "pytest", specifier = ">=8.4.1" },
-    { name = "pytest-cov", specifier = ">=5.0.0" },
+    { name = "pytest", specifier = ">=9.0.3" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
 ]
 
 [[package]]
