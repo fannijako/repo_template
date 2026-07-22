@@ -1,4 +1,4 @@
-.PHONY = sync lock lint format format-check typecheck test pre-commit run clean
+.PHONY: sync lock lint format format-check typecheck test pre-commit run clean
 
 sync:
 	uv sync --all-groups

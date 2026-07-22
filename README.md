@@ -38,6 +38,17 @@ make run           # python main.py
 make clean         # remove .venv and caches
 ```
 
+## Claude Code
+
+The repo is Claude-ready:
+
+- `CLAUDE.md` — operating guide for AI agents (commands, layout, gotchas); `test/CLAUDE.md` adds test conventions.
+- `.claude/settings.json` — shared permission allowlist (`make` / `uv` commands).
+- `.claude/skills/adopt-template/` — bootstraps a fresh copy of this template (sweeps placeholders, then deletes itself).
+- `.claude/skills/release/` — cuts a release (version bump, CHANGELOG roll, tag).
+
+Personal overrides belong in `.claude/settings.local.json` / `CLAUDE.local.md` (gitignored).
+
 ## Usage
 
 Create a `.env` file with the variables your app needs:
