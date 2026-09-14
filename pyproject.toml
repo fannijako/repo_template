@@ -23,7 +23,7 @@ dev = [
     "pre-commit>=4.6.0",
 ]
 build = [
-    "build>=1.2.0",
+    "build>=1.6.1",
     "twine>=5.1.0",
 ]
 
